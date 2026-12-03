@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-02T23:05:00-06:00",
+  "updated": "2026-12-03T00:01:45-06:00",
   "tiles": {
     "inbox": { "label": "Inbox", "count": 0, "sub": "to file" },
     "reviews": { "label": "Reviews", "count": 0, "sub": "0 project(s)" },
     "questions": { "label": "Questions", "count": 9, "sub": "across 7 projects" },
-    "meetings": { "label": "Meetings", "count": 0, "sub": "" },
+    "meetings": { "label": "Meetings", "count": 4, "sub": "8:00 Chamber budget meeting\n9:30 WGU Call\n2:00 Joey and Morris\n7:00 South Carthage City Council" },
     "meals": { "label": "Meals", "sub": "" },
     "releases": { "label": "Releases", "icon": "🚀", "count": 17, "sub": "Word\nGoogle Docs\nChrome/Edge\nDesktop\nMobile\nMCP\n11 after-deploy", "clearText": "nothing waiting" }
   }
