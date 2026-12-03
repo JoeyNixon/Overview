@@ -1,9 +1,10 @@
 {
   "date": "2026-12-03",
-  "updated": "2026-12-03T00:01:45-06:00",
+  "updated": "2026-12-03T09:04:00-06:00",
   "blocks": [
     { "name": "Getting Started", "start": 330, "end": 480, "kind": "rout" },
-    { "name": "Meeting", "start": 480, "end": 630, "kind": "mtg" },
+    { "name": "Meeting", "start": 480, "end": 600, "kind": "mtg" },
+    { "name": "Open", "start": 600, "end": 630, "kind": "open" },
     { "name": "Work Block AM", "start": 630, "end": 795, "kind": "work" },
     { "name": "Lunch", "start": 795, "end": 840, "kind": "home" },
     { "name": "Meeting", "start": 840, "end": 900, "kind": "mtg" },
