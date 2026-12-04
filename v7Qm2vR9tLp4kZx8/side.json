@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-03T21:00:00-06:00",
+  "updated": "2026-12-04T00:00:00-06:00",
   "tiles": {
     "inbox": { "label": "Inbox", "count": 0, "sub": "to file" },
     "reviews": { "label": "Reviews", "count": 0, "sub": "0 project(s)" },
     "questions": { "label": "Questions", "count": 9, "sub": "across 7 projects" },
-    "meetings": { "label": "Meetings", "count": 0, "sub": "" },
+    "meetings": { "label": "Meetings", "count": 2, "sub": "7:00 Rocabilly with Beasley\n7:30 Haircut" },
     "meals": { "label": "Meals", "sub": "" },
     "releases": { "label": "Releases", "icon": "🚀", "count": 17, "sub": "Word\nGoogle Docs\nChrome/Edge\nDesktop\nMobile\nMCP\n11 after-deploy", "clearText": "nothing waiting" }
   }
