@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-05T12:03:00-06:00",
+  "updated": "2026-12-05T16:02:00-06:00",
   "tiles": {
     "inbox": { "label": "Inbox", "count": 1, "sub": "to file" },
     "reviews": { "label": "Reviews", "count": 0, "sub": "0 project(s)" },
-    "questions": { "label": "Questions", "count": 11, "sub": "across 8 projects" },
+    "questions": { "label": "Questions", "count": 13, "sub": "across 9 projects" },
     "meetings": { "label": "Meetings", "count": 0, "sub": "" },
     "meals": { "label": "Meals", "sub": "" },
     "releases": { "label": "Releases", "icon": "🚀", "count": 17, "sub": "Word\nGoogle Docs\nChrome/Edge\nDesktop\nMobile\nMCP\n11 after-deploy", "clearText": "nothing waiting" }
