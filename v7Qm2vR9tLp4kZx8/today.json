@@ -1,9 +1,12 @@
 {
-  "date": "2026-12-05",
-  "updated": "2026-12-05T00:00:00-06:00",
+  "date": "2026-12-06",
+  "updated": "2026-12-06T00:00:35-06:00",
   "blocks": [
     { "name": "Getting Started", "start": 330, "end": 540, "kind": "rout" },
-    { "name": "Open", "start": 540, "end": 990, "kind": "open" },
-    { "name": "Evening", "start": 990, "end": 1320, "kind": "home" }
+    { "name": "Getting ready for church", "start": 540, "end": 600, "kind": "rout" },
+    { "name": "Meeting", "start": 600, "end": 720, "kind": "mtg" },
+    { "name": "Meeting", "start": 720, "end": 780, "kind": "mtg" },
+    { "name": "Open", "start": 780, "end": 1140, "kind": "open" },
+    { "name": "Evening", "start": 1140, "end": 1320, "kind": "home" }
   ]
 }
