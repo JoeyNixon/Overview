@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-08T17:00:00-06:00",
+  "updated": "2026-12-08T21:03:00-06:00",
   "tiles": {
     "inbox": { "label": "Inbox", "count": 4, "sub": "to file" },
     "reviews": { "label": "Reviews", "count": 1, "sub": "1 project(s)" },
     "questions": { "label": "Questions", "count": 14, "sub": "across 12 projects" },
     "meetings": { "label": "Meetings", "count": 0, "sub": "None today" },
     "meals": { "label": "Meals", "sub": "Lunch: Prepped Chicken\nDinner: Spaghetti" },
-    "releases": { "label": "Releases", "icon": "🚀", "count": 21, "sub": "Word\nGoogle Docs\nChrome/Edge\nMCP\nDesktop\nMobile\n15 after-deploy", "clearText": "nothing waiting" }
+    "releases": { "label": "Releases", "icon": "🚀", "count": 26, "sub": "Word\nGoogle Docs\nChrome/Edge\nMCP\nDesktop\nMobile\n20 after-deploy", "clearText": "nothing waiting" }
   }
 }
