@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-09T11:03:00-06:00",
+  "updated": "2026-12-09T12:03:00-06:00",
   "tiles": {
     "inbox": { "label": "Inbox", "count": 2, "sub": "to file" },
     "reviews": { "label": "Reviews", "count": 2, "sub": "2 project(s)" },
-    "questions": { "label": "Questions", "count": 18, "sub": "across 13 projects" },
+    "questions": { "label": "Questions", "count": 17, "sub": "across 13 projects" },
     "meetings": { "label": "Meetings", "count": 1, "sub": "6:00 Married Bible Study" },
     "meals": { "label": "Meals", "sub": "Lunch: Prepped Chicken\nDinner: Church" },
     "releases": { "label": "Releases", "icon": "🚀", "count": 26, "sub": "Word\nGoogle Docs\nChrome/Edge\nMCP\nDesktop\nMobile\n20 after-deploy", "clearText": "nothing waiting" }
