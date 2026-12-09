@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-09",
+  "tiles": [
+    { "label": "Sales", "value": "$3,186", "sub": "124 of 150 succeeded", "state": "ok", "bar": 83 },
+    { "label": "Lookups", "value": "79%", "sub": "raw conversion", "state": "ok", "bar": 79 },
+    { "label": "New customers", "value": "11", "sub": "first-time purchases", "state": "ok" },
+    { "label": "Trials", "value": "146", "state": "ok", "parts": [["Word Online", 83], ["Online", 31], ["Word Desktop", 26], ["GDocs", 2]] },
+    { "label": "Backups", "value": "Good", "state": "ok", "check": true },
+    { "label": "Processes", "value": "Good", "state": "ok", "check": true },
+    { "label": "API", "value": "0.99", "sub": "Apdex · 0.08% errors · 105 ms", "state": "ok" },
+    { "label": "Word app", "value": "3.2%", "sub": "errors · 1.27 s load · 3,347 loads", "state": "ok" }
+  ]
+}
