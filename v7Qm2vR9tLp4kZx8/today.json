@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "updated": "2026-12-18T00:00:00-06:00",
+  "updated": "2026-12-18T01:05:00-06:00",
   "blocks": [
     { "name": "Getting Started", "start": 330, "end": 450, "kind": "rout" },
     { "name": "Meeting", "start": 450, "end": 510, "kind": "mtg" },
@@ -9,7 +9,8 @@
     { "name": "Meeting", "start": 720, "end": 840, "kind": "mtg" },
     { "name": "Work Block PM", "start": 840, "end": 900, "kind": "work" },
     { "name": "Office Hours", "start": 900, "end": 930, "kind": "work" },
-    { "name": "Wrap Up", "start": 930, "end": 990, "kind": "rout" },
-    { "name": "Evening", "start": 990, "end": 1320, "kind": "home" }
+    { "name": "Wrap Up", "start": 930, "end": 960, "kind": "rout" },
+    { "name": "Meeting", "start": 960, "end": 1020, "kind": "mtg" },
+    { "name": "Evening", "start": 1020, "end": 1320, "kind": "home" }
   ]
 }
