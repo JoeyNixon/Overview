@@ -1,16 +1,11 @@
 {
-  "date": "2026-12-18",
-  "updated": "2026-12-18T01:05:00-06:00",
+  "date": "2026-12-19",
+  "updated": "2026-12-19T00:02:00-06:00",
   "blocks": [
-    { "name": "Getting Started", "start": 330, "end": 450, "kind": "rout" },
-    { "name": "Meeting", "start": 450, "end": 510, "kind": "mtg" },
-    { "name": "Meeting", "start": 510, "end": 600, "kind": "mtg" },
-    { "name": "Work Block AM", "start": 600, "end": 720, "kind": "work" },
-    { "name": "Meeting", "start": 720, "end": 840, "kind": "mtg" },
-    { "name": "Work Block PM", "start": 840, "end": 900, "kind": "work" },
-    { "name": "Office Hours", "start": 900, "end": 930, "kind": "work" },
-    { "name": "Wrap Up", "start": 930, "end": 960, "kind": "rout" },
-    { "name": "Meeting", "start": 960, "end": 1020, "kind": "mtg" },
-    { "name": "Evening", "start": 1020, "end": 1320, "kind": "home" }
+    { "name": "Getting Started", "start": 330, "end": 540, "kind": "rout" },
+    { "name": "Open", "start": 540, "end": 660, "kind": "open" },
+    { "name": "Meeting", "start": 660, "end": 720, "kind": "mtg" },
+    { "name": "Open", "start": 720, "end": 990, "kind": "open" },
+    { "name": "Evening", "start": 990, "end": 1320, "kind": "home" }
   ]
 }
