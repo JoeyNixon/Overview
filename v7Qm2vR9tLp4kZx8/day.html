@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>Today</title>
+<style>
+  :root { --card:#F7F6F3; --txt:#37352F; --mut:#6F6D69; --accent:#0F6E56;
+          --rout:#FBEBC8; --work:#CFE8E2; --home:#E8E1F5; --mtg:#D3E5F7; --mtgEdge:#9CC3EA; --open:#EFEEEC; --now:#E03E3E; }
+  @media (prefers-color-scheme: dark) {
+    :root { --card:#202020; --txt:#EDEDED; --mut:#A3A3A3; --accent:#9FE1CB;
+            --rout:#4D3B17; --work:#1F4D44; --home:#3A2F5A; --mtg:#1D3A5C; --mtgEdge:#3F6E9E; --open:#2A2A2A; --now:#FF5C5C; }
+  }
+  html, body { margin: 0; padding: 0; background: transparent; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: var(--txt); }
+  .card { background: var(--card); border-radius: 12px; padding: 10px 16px 8px; box-sizing: border-box; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .title { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+  .left { color: var(--accent); font-size: 14px; }
+  .next { color: var(--mut); font-size: 14px; margin-left: auto; }
+  .chart { position: relative; margin-top: 8px; }
+  .lane { position: relative; height: 26px; }
+  .blk { position: absolute; top: 0; bottom: 0; border-radius: 6px; box-sizing: border-box; padding: 0 7px; line-height: 24px;
+         font-size: 12px; font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; border: 1px solid var(--card); z-index: 1; }
+  .blk.mtgc { top: 2px; bottom: 2px; line-height: 20px; z-index: 2; border-color: var(--mtgEdge); }
+  .past { opacity: 0.4; }
+  .rout { background: var(--rout); } .work { background: var(--work); } .home { background: var(--home); }
+  .mtgc { background: var(--mtg); } .openc { background: var(--open); }
+  .axis { position: relative; height: 16px; }
+  .tick { position: absolute; top: 3px; font-size: 11px; color: var(--mut); transform: translateX(-50%); white-space: nowrap; }
+  .tick:first-child { transform: none; }
+  .nowline { position: absolute; top: -3px; height: 32px; width: 3px; margin-left: -1.5px; background: var(--now); border-radius: 2px; z-index: 3; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <span id="title" class="title">…</span>
+    <span id="left" class="left"></span>
+    <span id="next" class="next"></span>
+  </div>
+  <div class="chart">
+    <div id="lane" class="lane"></div>
+    <div id="axis" class="axis"></div>
+    <div id="nowline" class="nowline hidden"></div>
+  </div>
+</div>
+<script>
+  // Right Now and Today's shape in one card. Reads today.json (written by the hourly).
+  // A meeting in progress wins over its block; a block ends early when a meeting starts inside it,
+  // and picks back up after the meeting.
+  let items = [], lo = 360, hi = 1320;
+  const $ = id => document.getElementById(id);
+
+  function fmt(min) { const h = Math.floor(min / 60), m = min % 60, h12 = ((h + 11) % 12) + 1;
+    return h12 + ":" + String(m).padStart(2, "0"); }
+  function hourLabel(min) { const h = Math.floor(min / 60) % 24, h12 = ((h + 11) % 12) + 1; return h12 + (h < 12 ? " AM" : " PM"); }
+  function dur(min) {
+    if (min < 60) return min + " min";
+    const h = Math.floor(min / 60), m = min % 60;
+    return h + " hr" + (m ? " " + m + " min" : "");
+  }
+  function pct(min) { return 100 * (min - lo) / (hi - lo); }
+  function minutesNow() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+
+  function words(now) {
+    const meetings = items.filter(x => x.kind === "mtg"), blocks = items.filter(x => x.kind !== "mtg");
+    let cur = meetings.find(m => now >= m.start && now < m.end), curEnd;
+    if (cur) curEnd = cur.end;
+    else {
+      cur = blocks.find(b => now >= b.start && now < b.end);
+      if (cur) {
+        curEnd = cur.end;
+        meetings.forEach(m => { if (m.start > now && m.start < curEnd) curEnd = m.start; });
+      }
+    }
+    const nexts = items.filter(x => x.start > now).map(x => ({ name: x.name, at: x.start }));
+    if (cur && cur.kind === "mtg") {
+      const back = blocks.find(b => b.start < cur.end && b.end > cur.end);
+      if (back) nexts.push({ name: back.name, at: cur.end });
+    }
+    nexts.sort((a, b) => a.at - b.at);
+    const next = nexts.find(n => !cur || n.at >= curEnd || n.name !== cur.name);
+    $("title").textContent = cur ? cur.name : next ? "Open" : "Done for the day";
+    $("left").textContent = cur ? dur(curEnd - now) + " left" : next ? "until " + fmt(next.at) : "";
+    $("next").textContent = next ? "Next: " + next.name + ", " + fmt(next.at) : "";
+  }
+
+  function draw() {
+    const lane = $("lane"), axis = $("axis");
+    lane.innerHTML = ""; axis.innerHTML = "";
+    if (!items.length) return;
+    lo = Math.floor(Math.min(...items.map(b => b.start)) / 60) * 60;
+    hi = Math.ceil(Math.max(...items.map(b => b.end)) / 60) * 60;
+    items.forEach(b => {
+      const el = document.createElement("div");
+      el.className = "blk " + (b.kind === "mtg" ? "mtgc" : b.kind === "open" ? "openc" : b.kind);
+      el.style.left = pct(b.start) + "%";
+      el.style.width = (pct(b.end) - pct(b.start)) + "%";
+      el.dataset.end = b.end; el.dataset.name = b.name;
+      el.title = fmt(b.start) + " – " + fmt(b.end) + " · " + b.name;
+      lane.appendChild(el);
+    });
+    for (let m = lo; m <= hi; m += 180) {
+      const t = document.createElement("div");
+      t.className = "tick"; t.style.left = pct(m) + "%"; t.textContent = hourLabel(m);
+      if (m === hi) t.style.transform = "translateX(-100%)";
+      axis.appendChild(t);
+    }
+    tick();
+  }
+
+  function tick() {
+    if (!items.length) return;
+    const now = minutesNow();
+    words(now);
+    document.querySelectorAll(".blk").forEach(el => {
+      el.classList.toggle("past", Number(el.dataset.end) <= now);
+      // Show a name only when all of it fits.
+      el.textContent = el.dataset.name;
+      if (el.scrollWidth > el.clientWidth) el.textContent = "";
+    });
+    const on = now >= lo && now <= hi;
+    $("nowline").classList.toggle("hidden", !on);
+    if (on) $("nowline").style.left = pct(now) + "%";
+  }
+
+  async function load() {
+    try {
+      const r = await fetch("today.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const data = await r.json();
+      const kinds = ["rout", "work", "home", "mtg", "open"];
+      const parsed = (data.blocks || []).map(b => ({ name: b.name, start: b.start, end: b.end, kind: kinds.includes(b.kind) ? b.kind : "open" }));
+      if (parsed.length) { items = parsed; draw(); }
+    } catch (e) { /* keep the last good card */ }
+  }
+  load();
+  setInterval(load, 120000);
+  setInterval(tick, 15000);
+  window.addEventListener("resize", tick);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+</script>
+</body>
+</html>
