@@ -1,12 +1,10 @@
 {
-  "date": "2026-12-29",
-  "updated": "2026-12-29T00:01:00-06:00",
+  "date": "2026-12-30",
+  "updated": "2026-12-30T00:01:00-06:00",
   "blocks": [
-    { "name": "SQL prep", "start": 330, "end": 420, "kind": "work" },
-    { "name": "Getting Started", "start": 420, "end": 480, "kind": "rout" },
-    { "name": "Leave for the movie", "start": 480, "end": 540, "kind": "home" },
-    { "name": "Meeting", "start": 540, "end": 721, "kind": "mtg" },
-    { "name": "Open", "start": 721, "end": 990, "kind": "open" },
+    { "name": "SQL switch", "start": 345, "end": 540, "kind": "work" },
+    { "name": "Getting Started", "start": 540, "end": 600, "kind": "rout" },
+    { "name": "Open", "start": 600, "end": 990, "kind": "open" },
     { "name": "Evening", "start": 990, "end": 1320, "kind": "home" }
   ]
 }
