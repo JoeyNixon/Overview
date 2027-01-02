@@ -1,6 +1,6 @@
 {
-  "date": "2027-01-01",
-  "updated": "2027-01-01T00:05:00-06:00",
+  "date": "2027-01-02",
+  "updated": "2027-01-02T00:03:00-06:00",
   "blocks": [
     { "name": "Getting Started", "start": 330, "end": 540, "kind": "rout" },
     { "name": "Open", "start": 540, "end": 990, "kind": "open" },
